@@ -60,6 +60,9 @@ set spellcapcheck=
 "   autocmd FileType markdown setlocal spell
 " augroup END
 
+" use underscore when moving with b e back forward word
+" set iskeyword-=_
+
 " this completely disables highlighting matching parenthesis
 let g:loaded_matchparen = 1
 " then you can use these to turn it on and off

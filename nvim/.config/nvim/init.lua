@@ -34,3 +34,5 @@ vim.o.winbar = "%{%v:lua.require'user.navic_config'.eval()%}"
 -- ~/.config/nvim/lua/user/lsp/init.lua
 require("user.lsp")
 
+-- ~/.config/nvim/lua/user/startify.lua
+require "user.startify"

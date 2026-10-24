@@ -5,10 +5,10 @@ return {
   {
     "tinted-theming/tinted-vim",
     config = function()
-      vim.cmd.colorscheme 'base16-tomorrow-night'
+      -- vim.cmd.colorscheme 'base16-tomorrow-night'
+      vim.cmd.colorscheme 'base16-stella'
     end,
   },
-
   -- https://github.com/nvim-telescope/telescope-fzf-native.nvim
   { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
   -- https://github.com/nvim-telescope/telescope.nvim
@@ -31,7 +31,7 @@ return {
   -- fork for blink completion
   -- https://github.com/obsidian-nvim/obsidian.nvim
   {
-    "epwalsh/obsidian.nvim",
+    "obsidian-nvim/obsidian.nvim",
     version = "*", -- recommended, use latest release instead of latest commit
     lazy = true,
     ft = "markdown",
@@ -49,16 +49,14 @@ return {
       frontmatter = {
         enabled = false,
       },
-      -- Open the URL in the default web browser.
-      ---@param url string
-      follow_url_func = function(url)
-        vim.fn.jobstart({ "open", url }) -- Mac OS
-        -- vim.fn.jobstart({"xdg-open", url})  -- linux
-        -- vim.cmd(':silent exec "!start ' .. url .. '"') -- Windows
-        -- vim.ui.open(url) -- need Neovim 0.10.0+
-      end,
-
-      disable_frontmatter = true,
+      -- -- Open the URL in the default web browser.
+      -- ---@param url string
+      -- follow_url_func = function(url)
+      --   vim.fn.jobstart({ "open", url }) -- Mac OS
+      --   -- vim.fn.jobstart({"xdg-open", url})  -- linux
+      --   -- vim.cmd(':silent exec "!start ' .. url .. '"') -- Windows
+      --   -- vim.ui.open(url) -- need Neovim 0.10.0+
+      -- end,
     }
   },
 
@@ -72,7 +70,18 @@ return {
 
   -- https://github.com/AckslD/nvim-neoclip.lua
   -- copy paste history
-  { 'AckslD/nvim-neoclip.lua' },
+  {
+    "AckslD/nvim-neoclip.lua",
+    dependencies = {
+      { 'kkharji/sqlite.lua', module = 'sqlite' },
+      { 'nvim-telescope/telescope.nvim' },
+    },
+    config = function()
+      require('neoclip').setup({
+        enable_persistent_history = true,
+      })
+    end,
+  },
 
   -- https://github.com/SmiteshP/nvim-navic
   -- for filename at top of window
@@ -158,7 +167,7 @@ return {
         dictionary_files = { vim.fn.expand('~/.dotfiles/nvim/.config/nvim/spell/words.txt') },
         dependencies = { 'nvim-lua/plenary.nvim' }
       },
-        'rafamadriz/friendly-snippets'
+      'rafamadriz/friendly-snippets'
     },
     build = 'cargo build --release',
     opts = {
@@ -178,16 +187,16 @@ return {
       sources = {
         default = { 'lsp', 'path', 'snippets', 'buffer', 'dictionary' },
         providers = {
-            dictionary = {
-                module = 'blink-cmp-dictionary',
-                name = 'Dict',
-                -- Make sure this is at least 2.
-                -- 3 is recommended
-                min_keyword_length = 3,
-                opts = {
-                    -- options for blink-cmp-dictionary
-                },
-            }
+          dictionary = {
+            module = 'blink-cmp-dictionary',
+            name = 'Dict',
+            -- Make sure this is at least 2.
+            -- 3 is recommended
+            min_keyword_length = 3,
+            opts = {
+              -- options for blink-cmp-dictionary
+            },
+          }
         },
       },
       fuzzy = { implementation = "prefer_rust_with_warning" },
@@ -203,19 +212,21 @@ return {
   -- { 'nvim-treesitter/nvim-treesitter-textobjects' },
   -- -- https://github.com/tidalcycles/vim-tidal
   -- { 'tidalcycles/vim-tidal' },
-  -- -- https://github.com/karoliskoncevicius/vim-sendtowindow
-  -- { 'karoliskoncevicius/vim-sendtowindow' },
+  -- https://github.com/karoliskoncevicius/vim-sendtowindow
+  { 'karoliskoncevicius/vim-sendtowindow' },
   -- -- https://github.com/aymericbeaumet/vim-symlink
   -- -- because linux doesn't follow links and just writes new files idk???
   -- { 'aymericbeaumet/vim-symlink',         dependencies = { 'moll/vim-bbye' } },
   -- -- https://github.com/tpope/vim-fugitive
   -- { 'tpope/vim-fugitive' },
-  -- -- https://github.com/airblade/vim-gitgutter
-  -- { 'airblade/vim-gitgutter' },
-  -- -- https://github.com/sindrets/diffview.nvim
-  -- { 'sindrets/diffview.nvim',             dependencies = 'nvim-lua/plenary.nvim' },
-  -- -- https://github.com/gruvbox-community/gruvbox
+  -- https://github.com/airblade/vim-gitgutter
+  { 'airblade/vim-gitgutter' },
+  -- https://github.com/sindrets/diffview.nvim
+  { 'sindrets/diffview.nvim',             dependencies = 'nvim-lua/plenary.nvim' },
+  -- https://github.com/gruvbox-community/gruvbox
   -- { 'gruvbox-community/gruvbox' },
+  { "ellisonleao/gruvbox.nvim",           priority = 1000,                       config = true, opts = ... },
+
   -- -- https://github.com/mbbill/undotree
   -- { 'mbbill/undotree' },
   -- -- https://github.com/junegunn/goyo.vim
@@ -225,8 +236,8 @@ return {
   -- -- https://github.com/norcalli/nvim-colorizer
   -- -- colorize color names/number in text
   -- { 'norcalli/nvim-colorizer.lua' },
-  -- -- https://github.com/mhinz/vim-startify
-  -- { 'mhinz/vim-startify' },
+  -- https://github.com/mhinz/vim-startify
+  { 'mhinz/vim-startify' },
   -- -- https://github.com/preservim/vim-markdown
   -- -- { 'preservim/vim-markdown' },
   -- -- https://github.com/iamcco/markdown-preview.nvim

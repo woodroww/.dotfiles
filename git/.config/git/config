@@ -1,7 +1,7 @@
 [user]
 	name = woodroww
 	email = example528@gmail.com
-	signingkey = 379D422E391EA176
+	signingkey = 0868ADF7FD3301CB
 [commit]
 	gpgsign = true
 [tag]
