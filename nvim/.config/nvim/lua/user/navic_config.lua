@@ -1,9 +1,15 @@
-require("nvim-navic").setup()
+require("nvim-navic").setup({})
 
 -- vim.o.winbar = "%{%v:lua.require'nvim-navic'.get_location()%%}"
 
-vim.api.nvim_set_hl(0, 'WinBarPath', { bg = '#1d1f21', fg = '#969896' })
+-- base16-tomorrow-night / ayu
+vim.api.nvim_set_hl(0, 'WinBarPath', { bg = '#0b0e14', fg = '#969896' })
+-- idk
 -- vim.api.nvim_set_hl(0, 'WinBarModified', { bg = '#1d1f21', fg = '#7d0000' })
+-- base16-arroz-con-dulce-dark
+-- vim.api.nvim_set_hl(0, 'WinBarPath', { bg = '#21140F', fg = '#f2dfc0' })
+-- base16-gruvbox-dark-hard
+-- vim.api.nvim_set_hl(0, 'WinBarPath', { bg = '#1d2021', fg = '#fbf1c7' })
 
 local M = {}
 

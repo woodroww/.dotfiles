@@ -1,3 +1,4 @@
+-- ~/.config/nvim/lua/plugins/init.lua
 -- search settings <leader>fs
 
 vim.keymap.set("", "<Space>", "<Nop>", { noremap = true, silent = true })
@@ -7,6 +8,9 @@ require "user.options"
 
 -- ~/.config/nvim/lua/plugins/init.lua
 require "config.lazy"
+
+vim.opt.termguicolors = true
+vim.opt.background = "dark" -- or "light"
 
 require("nvim-treesitter").setup()
 require("nvim-treesitter").install { "markdown", "markdown_inline", "vim", "javascript", "rust", "c", "go", "html", "python", "yaml", "css", "cpp", "lua", "glsl", "toml", "wgsl" }

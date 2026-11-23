@@ -5,8 +5,11 @@ return {
   {
     "tinted-theming/tinted-vim",
     config = function()
-      -- vim.cmd.colorscheme 'base16-tomorrow-night'
-      vim.cmd.colorscheme 'base16-stella'
+      -- vim.cmd.colorscheme 'base16-arroz-con-dulce-dark'
+      -- vim.cmd.colorscheme 'base16-gruvbox-dark-hard'
+      -- vim.cmd.colorscheme 'base16-cacao'
+      vim.cmd.colorscheme 'base16-tomorrow-night'
+      -- vim.cmd.colorscheme 'base16-stella'
     end,
   },
   -- https://github.com/nvim-telescope/telescope-fzf-native.nvim
@@ -49,14 +52,9 @@ return {
       frontmatter = {
         enabled = false,
       },
-      -- -- Open the URL in the default web browser.
-      -- ---@param url string
-      -- follow_url_func = function(url)
-      --   vim.fn.jobstart({ "open", url }) -- Mac OS
-      --   -- vim.fn.jobstart({"xdg-open", url})  -- linux
-      --   -- vim.cmd(':silent exec "!start ' .. url .. '"') -- Windows
-      --   -- vim.ui.open(url) -- need Neovim 0.10.0+
-      -- end,
+      checkbox = {
+        create_new = false,
+      },
     }
   },
 
@@ -73,7 +71,7 @@ return {
   {
     "AckslD/nvim-neoclip.lua",
     dependencies = {
-      { 'kkharji/sqlite.lua', module = 'sqlite' },
+      { 'kkharji/sqlite.lua',           module = 'sqlite' },
       { 'nvim-telescope/telescope.nvim' },
     },
     config = function()
@@ -185,6 +183,13 @@ return {
         menu = { auto_show = false }
       },
       sources = {
+        per_filetype = {
+          markdown = {
+            "lsp", -- NOTE: explicitly enable lsp
+            -- inherit_defaults = true, -- NOTE: if your defaults include lsp
+            "dictionary",
+          },
+        },
         default = { 'lsp', 'path', 'snippets', 'buffer', 'dictionary' },
         providers = {
           dictionary = {
@@ -233,9 +238,9 @@ return {
   -- --{ 'junegunn/goyo.vim' },
   -- -- https://github.com/junegunn/limelight.vim
   -- --{ 'junegunn/limelight.vim' },
-  -- -- https://github.com/norcalli/nvim-colorizer
-  -- -- colorize color names/number in text
-  -- { 'norcalli/nvim-colorizer.lua' },
+  -- https://github.com/norcalli/nvim-colorizer
+  -- colorize color names/number in text
+  { 'norcalli/nvim-colorizer.lua' },
   -- https://github.com/mhinz/vim-startify
   { 'mhinz/vim-startify' },
   -- -- https://github.com/preservim/vim-markdown
@@ -249,7 +254,7 @@ return {
   --   ft = { "markdown" },
   -- },
   -- -- https://github.com/nvim-tree/nvim-web-devicons
-  -- { 'nvim-tree/nvim-web-devicons' },
+  { 'nvim-tree/nvim-web-devicons' },
   -- -- https://github.com/prettier/vim-prettier
   -- {
   --   "prettier/vim-prettier",

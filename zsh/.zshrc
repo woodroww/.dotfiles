@@ -288,14 +288,13 @@ export FZF_DEFAULT_OPTS='--height=70% --preview="cat {}" --preview-window=right:
 export FZF_DEFAULT_COMMAND='rg --files --no-require-git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
-# Enable vi mode
-#bindkey -v
-
+# Enable emacs mode for ^A to beginning of line and ^E to end of line
+# IDK if this may mess up other shorcut keys now
+bindkey -e
 
 # completion
 # to delete the cache file
 # rm -f ~/.zcompdump% compinit
-
 
 # nit zsh completion this should be last, after rules
 autoload -Uz compinit && compinit

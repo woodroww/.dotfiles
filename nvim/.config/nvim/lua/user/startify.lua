@@ -38,7 +38,7 @@ let g:startify_custom_header = [
 
 
 let g:startify_bookmarks = [
-  \ '~/obsidian/hackthebox/outline.md'
+  \ '~/obsidian/hackthebox/offensive/outline.md'
 	\ ]
 
 let g:startify_commands = [
@@ -46,6 +46,7 @@ let g:startify_commands = [
 \]
 
 let g:startify_lists = [
+  \ { 'type': 'bookmarks', 'header': ['   Bookmarks']      },
 	\ { 'type': 'files',     'header': ['   Recent:']            },
   \ { 'type': 'commands',  'header': ['   Commands:']       },
 	\ ]
