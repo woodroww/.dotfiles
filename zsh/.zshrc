@@ -309,3 +309,12 @@ export PATH=$PATH:$HOME/go/bin
 
 export PATH=$PATH:$HOME/.ghcup/bin
 export PATH=$PATH:$HOME/.ghcup/ghc/9.6.7/bin
+
+# Keep model loaded in memory while coding
+export OLLAMA_KEEP_ALIVE="-1"
+# Set default context window to 32k (fits comfortably in 32GB alongside rustc)
+export OLLAMA_CONTEXT_LENGTH=32768
+# Compress KV cache in RAM to save ~2-3GB during long Bevy sessions
+export OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KV_CACHE_TYPE="q8_0"
+

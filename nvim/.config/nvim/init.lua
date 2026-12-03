@@ -40,3 +40,5 @@ require("user.lsp")
 
 -- ~/.config/nvim/lua/user/startify.lua
 require "user.startify"
+
+require "user.vault_rag"

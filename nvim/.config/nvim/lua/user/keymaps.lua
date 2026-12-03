@@ -221,11 +221,23 @@ keymap("n", "<leader>ff", ":Telescope find_files<cr>", opts)
 keymap("n", "<leader>fb", ":Telescope current_buffer_fuzzy_find<cr>", opts)
 keymap("n", "<leader>fg", ":Telescope live_grep<cr>", opts)
 
-vim.keymap.set('n', '<leader>fD', require('telescope').extensions.file_browser.file_browser)
-vim.keymap.set('n', '<leader>fd', function()
-  require('telescope').extensions.file_browser.file_browser({ respect_gitignore = false })
-end
-)
+vim.keymap.set('n', '<leader>fD', function()
+  local cwd = vim.fn.getcwd()
+  require("telescope").extensions.file_browser.file_browser({
+    cwd = cwd,
+    results_title = vim.fn.fnamemodify(cwd, ":~") .. "/",
+  })
+end,{ desc = "File Browser (cwd) respect gitignore" })
+
+vim.keymap.set("n", "<leader>fd", function()
+  local cwd = vim.fn.getcwd()
+  require("telescope").extensions.file_browser.file_browser({
+    respect_gitignore = false,
+    cwd = cwd,
+    results_title = vim.fn.fnamemodify(cwd, ":~") .. "/",
+  })
+end, { desc = "File Browser (cwd)" })
+
 
 keymap("n", "<C-f>",
   ":lua require('telescope.builtin').buffers({ path_display = truncate, sort_mru = true, ignore_current_buffer = true })<cr>",
